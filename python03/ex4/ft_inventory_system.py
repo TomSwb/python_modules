@@ -6,7 +6,7 @@
 #    By: tschwab <tschwab@student.42lausanne.ch>    +#+  +:+       +#+        #
 #                                                 +#+#+#+#+#+   +#+           #
 #    Created: 2026/11/19 18:45:03 by tschwab           #+#    #+#             #
-#    Updated: 2026/12/02 17:29:10 by tschwab          ###   ########.ch       #
+#    Updated: 2026/12/02 17:30:45 by tschwab          ###   ########.ch       #
 #                                                                             #
 # *************************************************************************** #
 
@@ -40,8 +40,8 @@ def parsing() -> dict[str, int]:
 
 def percent_for_item(inv: dict[str, int], tot: int) -> None:
 
-    most: list(inv)[0]
-    least: list(inv)[0]
+    most: str = list(inv)[0]
+    least: str = list(inv)[0]
     if tot != 0:
         for item in inv:
             if inv[most] < inv[item]:
