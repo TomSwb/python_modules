@@ -19,10 +19,14 @@ import typing
 def read(fd: typing.IO[str], file: str) -> str | None:
     try:
         data = fd.read()
+        write(data)
         return data
     except (OSError, UnicodeDecodeError) as e:
         print(f"Error reading file {file!r}: {e}")
         return None
+    finally:
+        fd.close()
+        print(f"File {file!r} closed.")
 
 
 def transform(data: str) -> str:
@@ -30,11 +34,12 @@ def transform(data: str) -> str:
     for c in data:
         if c == '\n':
             result += "#\n"
-        elif c == '\0':
-            result += "#\0"
         else:
             result += c
-    return result
+    if not result or result.endswith("\n"):
+        return result
+    else:
+        result += "#"
 
 
 def write(data: str) -> None:
@@ -68,17 +73,15 @@ if __name__ == "__main__":
             fd = open(file)
             data = read(fd, file)
             if data is not None:
-                write(data)
-                fd.close()
-                print(f"File {file!r} closed.")
-            print("\nTransform data:")
-            new_data = transform(data)
-            write(new_data)
-            new = input("Enter new file name (or empty): ")
-            if new is None:
-                print("Not saving data.")
-            else:
-                print(f"Saving data to {new!r}")
-                save(new_data, new)
+                print("\nTransform data:")
+                new_data = transform(data)
+                write(new_data)
+                new = input("Enter new file name (or empty): ")
+                new.strip()
+                if not new:
+                    print("Not saving data.")
+                else:
+                    print(f"Saving data to {new!r}")
+                    save(new_data, new)
         except OSError as e:
             print(f"Error opening file {file!r}: {e}")
