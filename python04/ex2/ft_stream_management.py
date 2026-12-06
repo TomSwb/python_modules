@@ -21,7 +21,8 @@ def read(fd: typing.IO[str], file: str) -> str | None:
         data = fd.read()
         return data
     except (OSError, UnicodeDecodeError) as e:
-        sys.stderr.write(f"[STDERR] Error reading file {file!r}: {e}")
+        sys.stdout.flush()
+        sys.stderr.write(f"[STDERR] Error reading file {file!r}: {e}\n")
         return None
 
 
@@ -52,17 +53,20 @@ def save(data: str, file: str) -> None:
             fd.write(data)
             print(f"Data saved in file {file!r}.\n")
         except OSError as e:
-            sys.stderr.write(f"[STDERR] Error writing into {file!r}: {e}\n"
-                             f"Data not saved")
+            sys.stdout.flush()
+            sys.stderr.write(f"[STDERR] Error writing into {file!r}: {e}\n")
+            print("Data not saved\n")
         finally:
             fd.close()
     except OSError as e:
-        sys.stderr.write(f"[STDERR] Error opening file {file!r}: {e}\n"
-                         f"Data not saved")
+        sys.stdout.flush()
+        sys.stderr.write(f"[STDERR] Error opening file {file!r}: {e}\n")
+        print("Data not saved\n")
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage: ft_archive_creation.py <file>")
+        print("Usage: ft_stream_management.py <file>")
     else:
         print("=== Cyber Archives Recovery & Preservation ===")
         try:
@@ -81,11 +85,15 @@ if __name__ == "__main__":
                 sys.stdout.write("Enter new file name (or empty): ")
                 sys.stdout.flush()
                 new = sys.stdin.readline()
-                new = new.strip()
-                if not new:
-                    print("\nData not saved.")
+                if new == '\n':
+                    print("Not saving data.")
                 else:
-                    print(f"Saving data to {new!r}")
-                    save(new_data, new)
+                    new = new.strip()
+                    if not new:
+                        print("\nNot saving data.")
+                    else:
+                        print(f"Saving data to {new!r}")
+                        save(new_data, new)
         except OSError as e:
-            sys.stderr.write(f"[STDERR] Error opening file {file!r}: {e}")
+            sys.stdout.flush()
+            sys.stderr.write(f"[STDERR] Error opening file {file!r}: {e}\n")
