@@ -38,7 +38,7 @@ if __name__ == "__main__":
     print(f"{result_read}\n")
 
     print("Using 'secure_archive' to read from an inaccessible file:")
-    # use /etc/master.psswd on mac for evals
+    # use /etc/master.passwd on mac for evals
     result_read = secure_archive("/etc/shadow")
     print(f"{result_read}\n")
 
@@ -46,7 +46,12 @@ if __name__ == "__main__":
     result_read = secure_archive("ancient_fragment.txt")
     print(f"{result_read}\n")
 
-    content = result_read[1]
-    print("Using 'secure_archive' to write previous content to a new file:")
-    result_write = secure_archive("new_archive.txt", "write", content)
-    print(result_write)
+    ok, content = result_read
+    if ok:
+        print("Using 'secure_archive' to write previous content"
+              " to a new file:")
+        result_write = secure_archive("new_archive.txt", "write", content)
+        print(result_write)
+    else:
+        result_write = False, "Nothing to write"
+        print(result_write)
