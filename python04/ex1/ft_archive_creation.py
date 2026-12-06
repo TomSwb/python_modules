@@ -24,9 +24,6 @@ def read(fd: typing.IO[str], file: str) -> str | None:
     except (OSError, UnicodeDecodeError) as e:
         print(f"Error reading file {file!r}: {e}")
         return None
-    finally:
-        fd.close()
-        print(f"File {file!r} closed.")
 
 
 def transform(data: str) -> str:
@@ -39,7 +36,8 @@ def transform(data: str) -> str:
     if not result or result.endswith("\n"):
         return result
     else:
-        result += "#"
+        result += "#\0"
+        return result
 
 
 def write(data: str) -> None:
@@ -73,15 +71,22 @@ if __name__ == "__main__":
             fd = open(file)
             data = read(fd, file)
             if data is not None:
+                write(data)
+            fd.close()
+            print(f"File {file!r} closed.")
+            if data is not None:
                 print("\nTransform data:")
                 new_data = transform(data)
                 write(new_data)
-                new = input("Enter new file name (or empty): ")
-                new.strip()
-                if not new:
-                    print("Not saving data.")
-                else:
-                    print(f"Saving data to {new!r}")
-                    save(new_data, new)
+                try:
+                    new = input("Enter new file name (or empty): ")
+                    new = new.strip()
+                    if not new:
+                        print("Not saving data.")
+                    else:
+                        print(f"Saving data to {new!r}")
+                        save(new_data, new)
+                except EOFError:
+                    pass
         except OSError as e:
             print(f"Error opening file {file!r}: {e}")
