@@ -16,7 +16,7 @@ import sys
 import typing
 
 
-def show(fd: typing.IO[str], file: str) -> None:
+def read_file(fd: typing.IO[str], file: str) -> None:
     try:
         data = fd.read()
         print("---\n")
@@ -38,6 +38,6 @@ if __name__ == "__main__":
             file = sys.argv[1]
             print(f"Accessing file {file!r}")
             fd = open(file)
-            show(fd, file)
+            read_file(fd, file)
         except OSError as e:
             print(f"Error opening file {file!r}: {e}")

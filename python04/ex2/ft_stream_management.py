@@ -16,7 +16,7 @@ import sys
 import typing
 
 
-def read(fd: typing.IO[str], file: str) -> str | None:
+def read_file(fd: typing.IO[str], file: str) -> str | None:
     try:
         data = fd.read()
         return data
@@ -40,13 +40,13 @@ def transform(data: str) -> str:
         return result
 
 
-def write(data: str) -> None:
+def write_file(data: str) -> None:
     print("---\n")
     print(data)
     print("---")
 
 
-def save(data: str, file: str) -> None:
+def save_to_file(data: str, file: str) -> None:
     try:
         fd = open(file, "w")
         try:
@@ -73,15 +73,15 @@ if __name__ == "__main__":
             file = sys.argv[1]
             print(f"Accessing file {file!r}")
             fd = open(file)
-            data = read(fd, file)
+            data = read_file(fd, file)
             if data is not None:
-                write(data)
+                write_file(data)
             fd.close()
             print(f"File {file!r} closed.")
             if data is not None:
                 print("\nTransform data:")
                 new_data = transform(data)
-                write(new_data)
+                write_file(new_data)
                 sys.stdout.write("Enter new file name (or empty): ")
                 sys.stdout.flush()
                 new = sys.stdin.readline()
@@ -93,7 +93,7 @@ if __name__ == "__main__":
                         print("Not saving data.")
                     else:
                         print(f"Saving data to {new!r}")
-                        save(new_data, new)
+                        save_to_file(new_data, new)
         except OSError as e:
             sys.stdout.flush()
             sys.stderr.write(f"[STDERR] Error opening file {file!r}: {e}\n")
