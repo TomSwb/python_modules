@@ -24,7 +24,9 @@ def secure_archive(file: str, action: str = "read",
             with open(file, "w") as f:
                 f.write(content)
                 return True, "Content successfully written to file"
-    except OSError as e:
+        else:
+            return False, "Unknown action"
+    except (OSError, UnicodeDecodeError) as e:
         return False, str(e)
 
 
@@ -33,17 +35,18 @@ if __name__ == "__main__":
 
     print("Using 'secure_archive' to read from a nonexistent file:")
     result_read = secure_archive("/non/existing/file")
-    print(f"{result_read}\n`")
+    print(f"{result_read}\n")
 
     print("Using 'secure_archive' to read from an inaccessible file:")
+    # use /etc/master.psswd on mac for evals
     result_read = secure_archive("/etc/shadow")
-    print(f"{result_read}\n`")
+    print(f"{result_read}\n")
 
     print("Using 'secure_archive' to read from a regular file:")
     result_read = secure_archive("ancient_fragment.txt")
-    print(f"{result_read}\n`")
+    print(f"{result_read}\n")
 
-    ok, content = result_read
+    content = result_read[1]
     print("Using 'secure_archive' to write previous content to a new file:")
     result_write = secure_archive("new_archive.txt", "write", content)
     print(result_write)
