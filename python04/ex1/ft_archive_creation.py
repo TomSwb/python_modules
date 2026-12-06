@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # *************************************************************************** #
 #                                                                             #
 #                                                         :::      ::::::::   #
@@ -6,7 +8,77 @@
 #    By: tschwab <tschwab@student.42lausanne.ch>    +#+  +:+       +#+        #
 #                                                 +#+#+#+#+#+   +#+           #
 #    Created: 2026/11/19 18:45:48 by tschwab           #+#    #+#             #
-#    Updated: 2026/11/19 18:45:49 by tschwab          ###   ########.ch       #
+#    Updated: 2026/12/06 12:57:45 by tschwab          ###   ########.ch       #
 #                                                                             #
 # *************************************************************************** #
 
+import sys
+import typing
+
+
+def read(fd: typing.IO[str], file: str) -> str | None:
+    try:
+        data = fd.read()
+        return data
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"Error reading file {file!r}: {e}")
+        return None
+
+
+def transform(data: str) -> str:
+    result = ""
+    for c in data:
+        if c == '\n':
+            result += "#\n"
+        elif c == '\0':
+            result += "#\0"
+        else:
+            result += c
+    return result
+
+
+def write(data: str) -> None:
+    print("---\n")
+    print(data)
+    print("---")
+
+
+def save(data: str, file: str) -> None:
+    try:
+        fd = open(file, "w")
+        try:
+            fd.write(data)
+            print(f"Data saved in file {file!r}.\n")
+        except OSError as e:
+            print(f"Error writing into {file!r}: {e}")
+        finally:
+            fd.close()
+    except OSError as e:
+        print(f"Error opening file {file!r}: {e}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: ft_ancient_text.py <file>")
+    else:
+        print("=== Cyber Archives Recovery & Preservation ===")
+        try:
+            file = sys.argv[1]
+            print(f"Accessing file {file!r}")
+            fd = open(file)
+            data = read(fd, file)
+            if data is not None:
+                write(data)
+                fd.close()
+                print(f"File {file!r} closed.")
+            print("\nTransform data:")
+            new_data = transform(data)
+            write(new_data)
+            new = input("Enter new file name (or empty): ")
+            if new is None:
+                print("Not saving data.")
+            else:
+                print(f"Saving data to {new!r}")
+                save(new_data, new)
+        except OSError as e:
+            print(f"Error opening file {file!r}: {e}")
