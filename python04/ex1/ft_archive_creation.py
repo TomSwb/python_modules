@@ -19,7 +19,6 @@ import typing
 def read(fd: typing.IO[str], file: str) -> str | None:
     try:
         data = fd.read()
-        write(data)
         return data
     except (OSError, UnicodeDecodeError) as e:
         print(f"Error reading file {file!r}: {e}")
@@ -36,7 +35,7 @@ def transform(data: str) -> str:
     if not result or result.endswith("\n"):
         return result
     else:
-        result += "#\0"
+        result += "#"
         return result
 
 
@@ -62,7 +61,7 @@ def save(data: str, file: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage: ft_ancient_text.py <file>")
+        print("Usage: ft_archive_creation.py <file>")
     else:
         print("=== Cyber Archives Recovery & Preservation ===")
         try:
@@ -87,6 +86,6 @@ if __name__ == "__main__":
                         print(f"Saving data to {new!r}")
                         save(new_data, new)
                 except EOFError:
-                    pass
+                    print("\nNot saving data.")
         except OSError as e:
             print(f"Error opening file {file!r}: {e}")
