@@ -55,13 +55,13 @@ def save(data: str, file: str) -> None:
         except OSError as e:
             sys.stdout.flush()
             sys.stderr.write(f"[STDERR] Error writing into {file!r}: {e}\n")
-            print("Data not saved\n")
+            print("Data not saved.\n")
         finally:
             fd.close()
     except OSError as e:
         sys.stdout.flush()
         sys.stderr.write(f"[STDERR] Error opening file {file!r}: {e}\n")
-        print("Data not saved\n")
+        print("Data not saved.\n")
 
 
 if __name__ == "__main__":
@@ -85,12 +85,12 @@ if __name__ == "__main__":
                 sys.stdout.write("Enter new file name (or empty): ")
                 sys.stdout.flush()
                 new = sys.stdin.readline()
-                if new == '\n':
-                    print("Not saving data.")
+                if not new:
+                    print("\nNot saving data.")
                 else:
                     new = new.strip()
                     if not new:
-                        print("\nNot saving data.")
+                        print("Not saving data.")
                     else:
                         print(f"Saving data to {new!r}")
                         save(new_data, new)
