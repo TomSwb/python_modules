@@ -16,17 +16,17 @@ import sys
 import typing
 
 
-def show(f: typing.IO[str], file_name: str) -> None:
+def show(fd: typing.IO[str], file: str) -> None:
     try:
-        data = f.read()
+        data = fd.read()
         print("---\n")
-        print(f"{data}")
+        print(data)
         print("---")
     except (OSError, UnicodeDecodeError) as e:
-        print(f"Error reading file {file_name!r}: {e}")
+        print(f"Error reading file {file!r}: {e}")
     finally:
-        f.close()
-        print(f"File {file_name!r} closed.")
+        fd.close()
+        print(f"File {file!r} closed.")
 
 
 if __name__ == "__main__":
@@ -35,9 +35,9 @@ if __name__ == "__main__":
     else:
         print("=== Cyber Archives Recovery ===")
         try:
-            file_name = sys.argv[1]
-            print(f"Accessing file {file_name!r}")
-            f = open(sys.argv[1])
-            show(f, file_name)
+            file = sys.argv[1]
+            print(f"Accessing file {file!r}")
+            fd = open(file)
+            show(fd, file)
         except OSError as e:
-            print(f"Error opening file {file_name!r}: {e}")
+            print(f"Error opening file {file!r}: {e}")
