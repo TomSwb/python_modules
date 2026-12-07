@@ -94,6 +94,11 @@ class LogProcessor(DataProcessor):
         self._items.extend(": ".join(x.values()) for x in entries)
 
 
+class ExportPlugin(typing.Protocol):
+    def process_output(self, data: list[tuple[int, str]]) -> None:
+        ...
+
+
 class DataStream:
     def __init__(self) -> None:
         self._processors: list[DataProcessor] = []
@@ -132,11 +137,6 @@ class DataStream:
                 print(f"{proc.name}: Nothing to export")
             else:
                 plugin.process_output(lst)
-
-
-class ExportPlugin(typing.Protocol):
-    def process_output(self, data: list[tuple[int, str]]) -> None:
-        ...
 
 
 class CsvExportPlugin:
@@ -190,7 +190,7 @@ if __name__ == "__main__":
              {'log_level': 'NOTICE',
               'log_message': 'Certificate expires in 10 days'}],
              [32, 42, 64, 84, 128, 168], 'World hello']
-    print(f"\nSend another batch of data: {data2}\n")
+    print(f"\nSend another batch of data: {data2}")
     stream.process_stream(data2)
     stream.print_processors_stats()
 
