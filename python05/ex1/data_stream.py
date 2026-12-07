@@ -123,7 +123,7 @@ class DataStream:
 
 
 if __name__ == "__main__":
-    print("=== Code Nexus - Data Processor ===\n")
+    print("=== Code Nexus - Data Stream ===\n")
 
     proc_num = NumericProcessor()
     proc_text = TextProcessor()
@@ -147,7 +147,7 @@ if __name__ == "__main__":
     print("\nRegistering other data processors")
     stream.register_processor(proc_text)
     stream.register_processor(proc_log)
-    print("Send the batch again")
+    print("Send the same batch again")
     stream.process_stream(data)
     stream.print_processors_stats()
 
@@ -155,7 +155,7 @@ if __name__ == "__main__":
     extract_text = 2
     extract_log = 1
     print(f"\nConsume some elements from the data processors: "
-          f"Numeric: {extract_num}, Text: {extract_text}, Log: {extract_log}")
+          f"Numeric {extract_num}, Text {extract_text}, Log {extract_log}")
     for _ in range(extract_num):
         proc_num.output()
     for _ in range(extract_text):
