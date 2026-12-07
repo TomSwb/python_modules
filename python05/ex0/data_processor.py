@@ -121,9 +121,9 @@ if __name__ == "__main__":
     print(f" Trying to validate input '{test5}': {result}")
 
     test6: list[str] = ["Hello", "Nexus", "World"]
-    print(f" Processing data: {test6}")
     result = proc_text.validate(test6)
     print(f" Trying to validate input {test6!r}: {result}")
+    print(f" Processing data: {test6}")
     proc_text.ingest(test6)
     extract_amount = 1
     print(f" Extracting {extract_amount} "
@@ -143,9 +143,9 @@ if __name__ == "__main__":
         {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
         {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}
     ]
-    print(f" Processing data: {test8}")
     result = proc_log.validate(test8)
     print(f" Trying to validate input {test8!r}: {result}")
+    print(f" Processing data: {test8}")
     proc_log.ingest(test8)
     extract_amount = 2
     print(f" Extracting {extract_amount} "
