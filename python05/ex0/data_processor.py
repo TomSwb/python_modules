@@ -105,11 +105,11 @@ if __name__ == "__main__":
 
     test4: list[int | float] = [1, 2, 3, 4, 5]
     print(f" Processing data: {test4}")
-    proc_num.validate(test4)
     proc_num.ingest(test4)
     extract_amount = 3
-    print(f" Extracting {extract_amount} values...")
-    for i in range(extract_amount):
+    print(f" Extracting {extract_amount} "
+          f"value{'s' if extract_amount > 1 else ''}...")
+    for _ in range(extract_amount):
         rank, value = proc_num.output()
         print(f" Numeric value {rank}: {value}")
 
@@ -122,11 +122,13 @@ if __name__ == "__main__":
 
     test6: list[str] = ["Hello", "Nexus", "World"]
     print(f" Processing data: {test6}")
-    proc_text.validate(test6)
+    result = proc_text.validate(test6)
+    print(f" Trying to validate input {test6!r}: {result}")
     proc_text.ingest(test6)
     extract_amount = 1
-    print(f" Extracting {extract_amount} values...")
-    for i in range(extract_amount):
+    print(f" Extracting {extract_amount} "
+          f"value{'s' if extract_amount > 1 else ''}...")
+    for _ in range(extract_amount):
         rank, value = proc_text.output()
         print(f" Text value {rank}: {value}")
 
@@ -142,10 +144,12 @@ if __name__ == "__main__":
         {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}
     ]
     print(f" Processing data: {test8}")
-    proc_log.validate(test8)
+    result = proc_log.validate(test8)
+    print(f" Trying to validate input {test8!r}: {result}")
     proc_log.ingest(test8)
     extract_amount = 2
-    print(f" Extracting {extract_amount} values...")
-    for i in range(extract_amount):
+    print(f" Extracting {extract_amount} "
+          f"value{'s' if extract_amount > 1 else ''}...")
+    for _ in range(extract_amount):
         rank, value = proc_log.output()
         print(f" Log entry {rank}: {value}")
