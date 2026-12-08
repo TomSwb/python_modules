@@ -98,7 +98,7 @@ class Plant:
     # static method to see if an age is more than a year or not
     @staticmethod
     def is_older_than_a_year(age: int) -> bool:
-        return age <= 365
+        return age > 365
 
     # ---- Statistics ---- #
 
@@ -128,7 +128,7 @@ class Plant:
 
 
 # Flower class adds a color and bloom parameters
-# Color is self-explanotory, Bloom allows to see if the flower has bloom or not
+# Color is self-explanatory, Bloom allows to see if the flower has bloom or not
 # The show() override allow to display the new information
 class Flower(Plant):
     def __init__(self, name: str, height: float, days_old: int,
