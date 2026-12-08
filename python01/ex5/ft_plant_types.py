@@ -129,7 +129,7 @@ class Vegetable(Plant):
             self.age()
 
 
-def main() -> None:
+if __name__ == "__main__":
     print("=== Garden Plant Types ===")
 
     rose = Flower("Rose", 15, 10, 0.8, "red", False)
@@ -154,7 +154,3 @@ def main() -> None:
     print("[make tomato grow and age for 20 days]")
     tomato.grow_and_age(20)
     tomato.show()
-
-
-if __name__ == "__main__":
-    main()

@@ -250,7 +250,7 @@ def display_statistics(plant: Plant) -> None:
     plant.show_statistics()
 
 
-def main() -> None:
+if __name__ == "__main__":
     print("=== Garden statistics ===")
 
     # Create the different plants for the garden
@@ -302,7 +302,3 @@ def main() -> None:
     print("=== Anonymous")
     anonymous.show()
     display_statistics(anonymous)
-
-
-if __name__ == "__main__":
-    main()

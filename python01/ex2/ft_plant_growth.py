@@ -28,9 +28,8 @@ class Plant:
         self.days_old += 1
 
 
-def main() -> None:
+if __name__ == "__main__":
     rose = Plant("Rose", 25, 30, 0.8)
-
     print("=== Garden Plant Growth ===")
     rose.show()
     i = 1
@@ -44,7 +43,3 @@ def main() -> None:
         i += 1
     growth = rose.height - starting_height
     print(f"Growth this week: {round(growth, 1)}cm")
-
-
-if __name__ == "__main__":
-    main()

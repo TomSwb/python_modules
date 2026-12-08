@@ -28,7 +28,7 @@ class Plant:
         self.days_old += 1
 
 
-def main() -> None:
+if __name__ == "__main__":
     print("=== Plant Factory Output ===")
 
     rose = Plant("Rose", 25, 30, 0.8)
@@ -50,7 +50,3 @@ def main() -> None:
     fern = Plant("Fern", 15, 120, 1.6)
     print("Created:", end=" ")
     fern.show()
-
-
-if __name__ == "__main__":
-    main()

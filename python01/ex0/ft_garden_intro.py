@@ -16,11 +16,10 @@ def main() -> None:
     age = "30 days"
     print(f"Plant: {name}")
     print(f"Height: {height}")
-    print(f"Age: {age}")
+    print(f"Age: {age}\n")
 
 
 if __name__ == "__main__":
     print("=== Welcome to My Garden ===")
     main()
-    print()
     print("=== End of Program ===")

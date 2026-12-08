@@ -67,7 +67,7 @@ class Plant:
         return self._days_old
 
 
-def main() -> None:
+if __name__ == "__main__":
     print("=== Garden Security System ===")
 
     rose = Plant("Rose", 15, 10, 0.8)
@@ -84,7 +84,3 @@ def main() -> None:
     print()
 
     rose.show_current_state()
-
-
-if __name__ == "__main__":
-    main()
