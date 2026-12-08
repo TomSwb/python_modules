@@ -39,7 +39,8 @@ def test_error_types() -> None:
         except TypeError as e:
             print(f"Caught TypeError: {e}")
         operation += 1
-    print()
+
+    print("\nTesting catching multiple error types with one except:")
     operation = 0
     while operation < 2:
         try:
