@@ -11,13 +11,13 @@
 # *************************************************************************** #
 
 class GardenError(Exception):
-    def __init__(self, message: str = "Unknown plant error") -> None:
-        super().__init__(message)
+    def __init__(self, message: str = "Unknown garden error") -> None:
+        Exception.__init__(self, message)
 
 
 class PlantError(GardenError):
-    def __init__(self, message: str = "The tomato plant is wilting!") -> None:
-        super().__init__(message)
+    def __init__(self, message: str = "Unknown plant error") -> None:
+        GardenError.__init__(self, message)
 
 
 def water_plant(plant_name: str) -> None:
