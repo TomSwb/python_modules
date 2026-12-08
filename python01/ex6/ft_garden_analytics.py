@@ -128,7 +128,8 @@ class Plant:
 
 
 # Flower class adds a color and bloom parameters
-# Color is self-explanatory, Bloom allows to see if the flower has bloomed or not
+# Color is self-explanatory, Bloom allows to see if the flower has bloomed 
+# or not
 # The show() override allow to display the new information
 class Flower(Plant):
     def __init__(self, name: str, height: float, days_old: int,
@@ -212,19 +213,19 @@ class Vegetable(Plant):
                  growth_rate: float, harvest_season: str) -> None:
         super().__init__(name, height, days_old, growth_rate)
         self._harvest_season = harvest_season.capitalize()
-        self._nutritional_value = 0
+        self._nutritional_value = 0.0
 
     def show(self) -> None:
         super().show()
         print(f" Harvest season: {self._harvest_season}")
-        print(f" Nutritional value: {self._nutritional_value}")
+        print(f" Nutritional value: {self._nutritional_value:.0f}")
 
     # age() override allows to increment the nutritional value
     def age(self, days: int | None = None) -> None:
         if days is None:
             days = 1
         super().age(days)
-        self._nutritional_value += 0.5
+        self._nutritional_value += days / 2
 
     # grow() override allows to increment the nutritional value
     def grow(self, growth: float | None = None) -> None:

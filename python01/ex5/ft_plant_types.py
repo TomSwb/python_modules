@@ -82,8 +82,7 @@ class Flower(Plant):
 
 class Tree(Plant):
     def __init__(self, name: str, height: float, days_old: int,
-                 growth_rate: float, trunk_diameter: float,
-                 producing_shade: bool) -> None:
+                 growth_rate: float, trunk_diameter: float) -> None:
         super().__init__(name, height, days_old, growth_rate)
         self._trunk_diameter = trunk_diameter
 
@@ -100,24 +99,27 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, days_old: int,
-                 growth_rate: float, harvest_season: str,
-                 nutritional_value: int) -> None:
+                 growth_rate: float, harvest_season: str) -> None:
         super().__init__(name, height, days_old, growth_rate)
         self._harvest_season = harvest_season.capitalize()
-        self._nutritional_value = nutritional_value
+        self._nutritional_value = 0.0
 
     def show(self) -> None:
         super().show()
         print(f" Harvest season: {self._harvest_season}")
-        print(f" Nutritional value: {self._nutritional_value}")
+        print(f" Nutritional value: {self._nutritional_value:.0f}")
 
     def age(self) -> None:
         super().age()
-        self._nutritional_value += 1
+        self._nutritional_value += 0.5
+
+    def grow(self) -> None:
+        super().grow()
+        self._nutritional_value += 0.5
 
     def grow_and_age(self, time: int) -> None:
         for _ in range(time):
-            super().grow()
+            self.grow()
             self.age()
 
 
@@ -125,8 +127,8 @@ if __name__ == "__main__":
     print("=== Garden Plant Types ===")
 
     rose = Flower("Rose", 15, 10, 0.8, "red", False)
-    oak = Tree("Oak", 200, 365, 10, 5, False)
-    tomato = Vegetable("Tomato", 5, 10, 2.1, "April", 0)
+    oak = Tree("Oak", 200, 365, 10, 5)
+    tomato = Vegetable("Tomato", 5, 10, 2.1, "April")
 
     print("=== Flower")
     rose.show()
