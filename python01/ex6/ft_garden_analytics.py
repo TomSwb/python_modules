@@ -128,7 +128,7 @@ class Plant:
 
 
 # Flower class adds a color and bloom parameters
-# Color is self-explanatory, Bloom allows to see if the flower has bloomed 
+# Color is self-explanatory, Bloom allows to see if the flower has bloomed
 # or not
 # The show() override allow to display the new information
 class Flower(Plant):
