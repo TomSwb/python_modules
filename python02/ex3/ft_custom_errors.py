@@ -11,25 +11,28 @@
 # *************************************************************************** #
 
 class GardenError(Exception):
-    def __init__(self, message: str = "Unknown plant error") -> None:
-        super().__init__(message)
+    def __init__(self, message: str = "Unknown garden error") -> None:
+        Exception.__init__(self, message)
 
 
 class PlantError(GardenError):
-    def __init__(self, message: str = "The tomato plant is wilting!") -> None:
-        super().__init__(message)
+    def __init__(self, message: str = "Unknown plant error") -> None:
+        GardenError.__init__(self, message)
 
 
 class WaterError(GardenError):
-    def __init__(self, message: str = "Not enough water in the tank!") -> None:
-        super().__init__(message)
+    def __init__(self, message: str = "Unknown water error") -> None:
+        GardenError.__init__(self, message)
+
+
+def check_temp(degrees: int) -> None:
+    if degrees > 50:
+        raise PlantError("The tomato plant is wilting!")
 
 
 def check_tank(level: int) -> None:
-    if level < 2:
-        raise PlantError()
-    elif level < 5:
-        raise WaterError()
+    if level < 5:
+        raise WaterError("Not enough water in the tank!")
 
 
 def test_error_types() -> None:
@@ -37,7 +40,7 @@ def test_error_types() -> None:
 
     try:
         print("Testing PlantError...")
-        check_tank(1)
+        check_temp(65)
     except PlantError as e:
         print(f"Caught PlantError: {e}\n")
 
@@ -49,7 +52,7 @@ def test_error_types() -> None:
 
     try:
         print("Testing catching all garden errors...")
-        check_tank(1)
+        check_temp(75)
     except GardenError as e:
         print(f"Caught GardenError: {e}")
 

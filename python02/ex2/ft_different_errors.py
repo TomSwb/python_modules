@@ -25,7 +25,7 @@ def test_error_types() -> None:
     print("=== Garden Error Types Demo ===")
 
     operation = 0
-    while operation < 4:
+    while operation < 5:
         try:
             print(f"Testing operation {operation}...")
             garden_operations(operation)
@@ -39,7 +39,7 @@ def test_error_types() -> None:
         except TypeError as e:
             print(f"Caught TypeError: {e}")
         operation += 1
-
+    print()
     operation = 0
     while operation < 2:
         try:
