@@ -45,12 +45,6 @@ class Plant:
         )
         self._statistics.record_show()
 
-    # Display the plant current state
-    def show_current_state(self) -> None:
-        print(
-            f"Current state: {self._name}: {self.get_height():.1f}cm, "
-            f"{self.get_age()} days old"
-        )
 
     # ---- Growth and Aging related methods ---- #
 
@@ -105,10 +99,7 @@ class Plant:
     # static method to see if an age is more than a year or not
     @staticmethod
     def is_older_than_a_year(age: int) -> bool:
-        if age <= 365:
-            return (False)
-        else:
-            return (True)
+        return age <= 365
 
     # ---- Statistics ---- #
 
@@ -167,18 +158,19 @@ class Seed(Flower):
                  growth_rate: float, color: str, bloom: bool,
                  seeds: int) -> None:
         super().__init__(name, height, days_old, growth_rate, color, bloom)
-        self._seeds = seeds
+        self._seeds = 0
+        self._planned_seeds = seeds
 
     def bloom(self) -> None:
         super().bloom()
-        self._bloom = self._seeds
+        self._seeds = self._planned_seeds
 
     def show(self) -> None:
         super().show()
         print(f" Seeds: {self._seeds}")
 
 
-# Tree class adds a trunk diameter and a producing shade status
+# Tree class adds a trunk diameter and a produce shade
 # The show() override allow to display the new information
 class Tree(Plant):
     def __init__(self, name: str, height: float, days_old: int,
