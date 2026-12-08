@@ -120,7 +120,6 @@ class Plant:
             self._show_calls = 0
             self._grow_calls = 0
             self._age_calls = 0
-            self._producing_shade_calls = 0
 
         def record_show(self) -> None:
             self._show_calls += 1
@@ -130,12 +129,6 @@ class Plant:
 
         def record_age(self) -> None:
             self._age_calls += 1
-
-        def record_producing_shade(self) -> None:
-            self._producing_shade_calls += 1
-
-        def get_producing_shade_calls(self) -> int:
-            return self._producing_shade_calls
 
         def show(self) -> None:
             print(f"[statistics for {self._plant.get_name()}]")
@@ -191,28 +184,35 @@ class Seed(Flower):
 # The show() override allow to display the new information
 class Tree(Plant):
     def __init__(self, name: str, height: float, days_old: int,
-                 growth_rate: float, trunk_diameter: float,
-                 producing_shade: bool) -> None:
+                 growth_rate: float, trunk_diameter: float) -> None:
         super().__init__(name, height, days_old, growth_rate)
+        self._tree_stats: Tree.TreeStatistics = self.TreeStatistics(self)
+        self._statistics = self._tree_stats
         self._trunk_diameter = trunk_diameter
-        self._producing_shade = producing_shade
 
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")
 
-    def show_statistics(self) -> None:
-        super().show_statistics()
-        print(f" {self._statistics.get_producing_shade_calls()} shade")
-
-    # Sets the produce shade status
+    # Display the produce shade status and record the call
     def produce_shade(self) -> None:
-        self._producing_shade = True
         print(
             f"Tree {self._name} now produces a shade of {self._height:.1f}"
             f"cm long and {self._trunk_diameter:.1f}cm wide."
             )
-        self._statistics.record_producing_shade()
+        self._tree_stats.record_producing_shade()
+
+    class TreeStatistics(Plant.Statistics):
+        def __init__(self, plant: "Plant") -> None:
+            super().__init__(plant)
+            self._producing_shade_calls = 0
+
+        def record_producing_shade(self) -> None:
+            self._producing_shade_calls += 1
+
+        def show(self) -> None:
+            super().show_statistics()
+            print(f" {self._producing_shade_calls} shade")
 
 
 # Vegetable class adds a harvest season and a nutritional value
@@ -255,7 +255,7 @@ if __name__ == "__main__":
 
     # Create the different plants for the garden
     rose = Flower("Rose", 15, 10, 0.8, "red", False)
-    oak = Tree("Oak", 200, 365, 10, 5, False)
+    oak = Tree("Oak", 200, 365, 10, 5)
     sunflower = Seed("Sunflower", 80, 45, 1.5, "yellow", False, 42)
     anonymous = Plant.anonymous()
 
