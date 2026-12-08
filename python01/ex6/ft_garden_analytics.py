@@ -45,7 +45,6 @@ class Plant:
         )
         self._statistics.record_show()
 
-
     # ---- Growth and Aging related methods ---- #
 
     # Grows the plant by one time its growth rate
