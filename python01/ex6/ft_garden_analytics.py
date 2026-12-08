@@ -113,7 +113,6 @@ class Plant:
     # ---- Statistics ---- #
 
     # Stat class records different functions calls
-    # Display shades calls only if the instance is a Tree
     class Statistics:
         def __init__(self, plant: "Plant") -> None:
             self._plant = plant
@@ -170,17 +169,16 @@ class Seed(Flower):
         super().__init__(name, height, days_old, growth_rate, color, bloom)
         self._seeds = seeds
 
+    def bloom(self) -> None:
+        super().bloom()
+        self._bloom = self._seeds
+
     def show(self) -> None:
         super().show()
-        if not self._bloom:
-            print(" Seeds: 0")
-        else:
-            print(f" Seeds: {self._seeds}")
+        print(f" Seeds: {self._seeds}")
 
 
 # Tree class adds a trunk diameter and a producing shade status
-# Trunk diameter is self-explanotory, Producing shade allows to see if the
-# tree has has a shade or not
 # The show() override allow to display the new information
 class Tree(Plant):
     def __init__(self, name: str, height: float, days_old: int,
@@ -211,7 +209,7 @@ class Tree(Plant):
             self._producing_shade_calls += 1
 
         def show(self) -> None:
-            super().show_statistics()
+            super().show()
             print(f" {self._producing_shade_calls} shade")
 
 
