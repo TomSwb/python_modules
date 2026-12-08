@@ -6,8 +6,10 @@
 #    By: tschwab <tschwab@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/08 16:31:31 by tschwab           #+#    #+#              #
-#    Updated: 2026/12/08 16:33:06 by tschwab          ###   ########.fr        #
+#    Updated: 2026/12/08 16:42:41 by tschwab          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-import elements
+from .elements import create_air
+
+__all__ = ["create_air"]

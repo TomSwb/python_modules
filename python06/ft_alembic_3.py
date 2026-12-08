@@ -6,11 +6,11 @@
 #    By: tschwab <tschwab@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/08 16:29:54 by tschwab           #+#    #+#              #
-#    Updated: 2026/12/08 16:30:32 by tschwab          ###   ########.fr        #
+#    Updated: 2026/12/08 16:37:42 by tschwab          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-import alchemy
+from alchemy.elements import create_air
 
 if __name__ == "__main__":
-    print(alchemy.elements.create_earth())
+    print(create_air())
