@@ -54,12 +54,6 @@ class Plant:
             self._days_old = days_old
             print(f"Age updated: {self._days_old} days")
 
-    def show_current_state(self) -> None:
-        print(
-            f"Current state: {self._name}: {self.get_height():.1f}cm, "
-            f"{self.get_age()} days old"
-        )
-
     def get_height(self) -> float:
         return self._height
 
@@ -92,14 +86,12 @@ class Tree(Plant):
                  producing_shade: bool) -> None:
         super().__init__(name, height, days_old, growth_rate)
         self._trunk_diameter = trunk_diameter
-        self._producing_shade = producing_shade
 
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")
 
     def produce_shade(self) -> None:
-        self._producing_shade = True
         print(
             f"Tree {self._name} now produces a shade of {self._height:.1f}cm "
             f"long and {self._trunk_diameter:.1f}cm wide."
