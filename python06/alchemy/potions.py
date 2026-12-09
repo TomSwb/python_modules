@@ -2,9 +2,10 @@
 from .elements import create_air, create_earth
 from elements import create_fire, create_water
 
+
 def healing_potion() -> str:
     return (f"Healing potion brewed with {create_earth()!r} "
-          f"and {create_air()!r}")
+            f"and {create_air()!r}")
 
 
 def strength_potion() -> str:
