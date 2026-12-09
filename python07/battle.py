@@ -22,6 +22,7 @@ def fight(factory1: ex0.CreatureFactory,
     print(f"{fire.attack()}")
     print(f"{water.attack()}")
 
+
 if __name__ == "__main__":
     factory_testing(ex0.FlameFactory())
     factory_testing(ex0.AquaFactory())
