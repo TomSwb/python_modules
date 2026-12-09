@@ -13,9 +13,9 @@
 import sys
 
 
-def process_scores() -> None:
+if __name__ == "__main__":
     print("=== Player Score Analytics ===")
-
+    
     scores = []
 
     for score in sys.argv[1:]:
@@ -29,7 +29,7 @@ def process_scores() -> None:
 
     if size_scores == 0:
         print("No scores provided. Usage: python3 ft_score_analytics.py "
-              "<score1> <score2> ...\n")
+                "<score1> <score2> ...\n")
     else:
         print(f"Scores processed: {scores}")
         print(f"Total players: {size_scores}")
@@ -38,7 +38,3 @@ def process_scores() -> None:
         print(f"High score: {max(scores)}")
         print(f"Low score: {min(scores)}")
         print(f"Score range: {max(scores) - min(scores)}\n")
-
-
-if __name__ == "__main__":
-    process_scores()

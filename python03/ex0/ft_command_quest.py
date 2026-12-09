@@ -13,7 +13,7 @@
 import sys
 
 
-def print_sys_arg() -> None:
+if __name__ == "__main__":
     print("=== Command Quest ===")
     print(f"Program name: {sys.argv[0]}")
     size = len(sys.argv)
@@ -25,8 +25,4 @@ def print_sys_arg() -> None:
             print(f"Argument {args}: {arg}")
     else:
         print("No arguments provided!")
-    print(f"Total arguments: {size}")
-
-
-if __name__ == "__main__":
-    print_sys_arg()
+    print(f"Total arguments: {size}\n")

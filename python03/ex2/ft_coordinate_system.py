@@ -43,7 +43,7 @@ def get_player_pos() -> tuple[float, float, float]:
 
 
 if __name__ == "__main__":
-    print("=== Game Coordinate System ===")
+    print("=== Game Coordinate System ===\n")
     print("Get a first set of coordinates")
     try:
         first = get_player_pos()
