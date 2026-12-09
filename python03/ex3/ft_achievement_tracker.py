@@ -30,10 +30,10 @@ if __name__ == "__main__":
 
     print("=== Achievement Tracker System ===\n")
 
-    alice = gen_player_achievements(achievements)
-    bob = gen_player_achievements(achievements)
-    charlie = gen_player_achievements(achievements)
-    dylan = gen_player_achievements(achievements)
+    alice = gen_player_achievements()
+    bob = gen_player_achievements()
+    charlie = gen_player_achievements()
+    dylan = gen_player_achievements()
 
     print(f"Player Alice: {alice}")
     print(f"Player Bob: {bob}")
