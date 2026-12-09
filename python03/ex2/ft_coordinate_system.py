@@ -27,7 +27,7 @@ def get_player_pos() -> tuple[float, float, float]:
     while True:
         res = []
         string = input("Enter new coordinates as floats "
-                       "in format 'x,y,z': ")
+                        "in format 'x,y,z': ")
         pos = string.split(",")
         if len(pos) != 3:
             print("Invalid syntax")
@@ -45,12 +45,16 @@ def get_player_pos() -> tuple[float, float, float]:
 if __name__ == "__main__":
     print("=== Game Coordinate System ===")
     print("Get a first set of coordinates")
-    first = get_player_pos()
-    print(f"Got a first tuple: {first}")
-    print(f"It includes: X={first[0]}, Y={first[1]}, Z={first[2]}")
-    distance_first = get_distance(first, (0.0, 0.0, 0.0))
-    print(f"Distance to center: {distance_first}\n")
-    print("Get a second set of coordinates")
-    second = get_player_pos()
-    distance_both = get_distance(first, second)
-    print(f"Distance between the 2 sets of coordinates: {distance_both}")
+    try:
+        first = get_player_pos()
+        print(f"Got a first tuple: {first}")
+        print(f"It includes: X={first[0]}, Y={first[1]}, Z={first[2]}")
+        distance_first = get_distance(first, (0.0, 0.0, 0.0))
+        print(f"Distance to center: {distance_first}\n")
+        print("Get a second set of coordinates")
+        second = get_player_pos()
+        distance_both = get_distance(first, second)
+        print(f"Distance between the 2 sets of coordinates: {distance_both}")
+    except (KeyboardInterrupt, EOFError) as e:
+        print(f"{e.__class__.__name__}\n")
+    
