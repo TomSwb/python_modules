@@ -13,22 +13,22 @@
 import random
 
 
-def gen_player_achievements(lst: list[str]) -> set[str]:
+achievements = ['Crafting Genius', 'Strategist', 'World Savior',
+                'Speed Runner', 'Survivor', 'Master Explorer',
+                'Treasure Hunter', 'Unstoppable', 'First Steps',
+                'Collector Supreme', 'Untouchable', 'Sharp Mind',
+                'Boss Slayer', 'Hidden Pathfinder']
 
-    i = random.randint(4, len(lst))
-    player_has = set(random.sample(lst, i))
+
+def gen_player_achievements() -> set[str]:
+    i = random.randint(len(achievements) // 2, len(achievements) - 1)
+    player_has = set(random.sample(achievements, i))
     return player_has
 
 
 if __name__ == "__main__":
 
     print("=== Achievement Tracker System ===\n")
-
-    achievements = ['Crafting Genius', 'Strategist', 'World Savior',
-                    'Speed Runner', 'Survivor', 'Master Explorer',
-                    'Treasure Hunter', 'Unstoppable', 'First Steps',
-                    'Collector Supreme', 'Untouchable', 'Sharp Mind',
-                    'Boss Slayer', 'Hidden Pathfinder']
 
     alice = gen_player_achievements(achievements)
     bob = gen_player_achievements(achievements)

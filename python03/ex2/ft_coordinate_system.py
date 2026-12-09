@@ -27,7 +27,7 @@ def get_player_pos() -> tuple[float, float, float]:
     while True:
         res = []
         string = input("Enter new coordinates as floats "
-                        "in format 'x,y,z': ")
+                       "in format 'x,y,z': ")
         pos = string.split(",")
         if len(pos) != 3:
             print("Invalid syntax")
@@ -57,4 +57,3 @@ if __name__ == "__main__":
         print(f"Distance between the 2 sets of coordinates: {distance_both}")
     except (KeyboardInterrupt, EOFError) as e:
         print(f"{e.__class__.__name__}\n")
-    
