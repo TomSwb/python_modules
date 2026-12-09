@@ -1,16 +1,7 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    ft_alembic_1.py                                    :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: tschwab <tschwab@student.42.fr>            +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/12/08 16:28:49 by tschwab           #+#    #+#              #
-#    Updated: 2026/12/08 16:29:22 by tschwab          ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
 
 from elements import create_water
 
 if __name__ == "__main__":
-    print(create_water())
+    print("=== Alembic 1 ===")
+    print("Using: 'ftom ... import ...' structure to access elements.py")
+    print(f"Testing create_water: {create_water()}")

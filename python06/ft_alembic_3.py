@@ -1,16 +1,8 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    ft_alembic_3.py                                    :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: tschwab <tschwab@student.42.fr>            +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/12/08 16:29:54 by tschwab           #+#    #+#              #
-#    Updated: 2026/12/08 16:37:42 by tschwab          ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
 
 from alchemy.elements import create_air
 
 if __name__ == "__main__":
-    print(create_air())
+    print("=== Alembic 2 ===")
+    print("Accessing alchemy/elements.py using "
+          "'from ... import ...' structure")
+    print(f"Testing create_air: {create_air()}")

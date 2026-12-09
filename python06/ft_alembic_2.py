@@ -1,16 +1,7 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    ft_alembic_2.py                                    :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: tschwab <tschwab@student.42.fr>            +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/12/08 16:30:49 by tschwab           #+#    #+#              #
-#    Updated: 2026/12/08 16:36:43 by tschwab          ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
 
 import alchemy.elements
 
 if __name__ == "__main__":
-    print(alchemy.elements.create_earth())
+    print("=== Alembic 2 ===")
+    print("Accessing alchemy/elements.py using 'import ...' structure")
+    print(f"Testing create_earth: {alchemy.elements.create_earth()}")
