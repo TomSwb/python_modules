@@ -3,7 +3,7 @@ import ex0
 
 
 def factory_testing(factory: ex0.CreatureFactory) -> None:
-    print("Testing Factory")
+    print("Testing factory")
     creature = factory.create_base()
     print(creature.describe())
     print(creature.attack())
@@ -14,7 +14,7 @@ def factory_testing(factory: ex0.CreatureFactory) -> None:
 
 def fight(factory1: ex0.CreatureFactory,
           factory2: ex0.CreatureFactory) -> None:
-    print("Testing Battle")
+    print("Testing battle")
     fire = factory1.create_base()
     water = factory2.create_base()
     print(f"{fire.describe()}\n vs.\n{water.describe()}")
