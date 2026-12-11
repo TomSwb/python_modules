@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 
 from alchemy.grimoire import light_spell_record
 
