@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 
 from alchemy.transmutation.recipes import lead_to_gold
 
