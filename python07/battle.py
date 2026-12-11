@@ -16,12 +16,12 @@ def factory_testing(factory: ex0.CreatureFactory) -> None:
 def fight(factory1: ex0.CreatureFactory,
           factory2: ex0.CreatureFactory) -> None:
     print("Testing battle")
-    fire = factory1.create_base()
-    water = factory2.create_base()
-    print(f"{fire.describe()}\n vs.\n{water.describe()}")
+    first = factory1.create_base()
+    second = factory2.create_base()
+    print(f"{first.describe()}\n vs.\n{second.describe()}")
     print(" fight!")
-    print(f"{fire.attack()}")
-    print(f"{water.attack()}")
+    print(f"{first.attack()}")
+    print(f"{second.attack()}")
 
 
 if __name__ == "__main__":
