@@ -8,6 +8,10 @@ class Creature(ABC):
         self._name = name
         self._type = creature_type
 
+    @property
+    def name(self) -> str:
+        return self._name
+
     @abstractmethod
     def attack(self) -> str:
         pass
