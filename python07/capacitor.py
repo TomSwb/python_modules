@@ -4,7 +4,7 @@ import ex1
 
 
 def healing_factory_testing(factory: ex1.HealingCreatureFactory) -> None:
-    print("Testing Creature with healing capability base:")
+    print("Testing Creature with healing capability")
     print(" base:")
     creature = factory.create_base()
     print(creature.describe())
@@ -18,7 +18,7 @@ def healing_factory_testing(factory: ex1.HealingCreatureFactory) -> None:
 
 
 def transform_factory_testing(factory: ex1.TransformCreatureFactory) -> None:
-    print("Testing Creature with transform capability base:")
+    print("Testing Creature with transform capability")
     print(" base:")
     creature = factory.create_base()
     print(creature.describe())
