@@ -5,8 +5,8 @@ import ex1
 import ex2
 
 
-def single_battle(opponents: list[tuple[ex0.CreatureFactory,
-                                        ex2.BattleStrategy]]) -> None:
+def battle(opponents: list[tuple[ex0.CreatureFactory,
+                                 ex2.BattleStrategy]]) -> None:
     count_opponents = len(opponents)
     print("*** Tournament ***")
     print(f"{count_opponents} opponents involved")
@@ -47,17 +47,17 @@ if __name__ == "__main__":
     opponents0 = [(flame_factory, normal_strat),
                   (heal_factory, def_strat)]
     print(" [ (Flameling+Normal), (Healing+Defensive) ]")
-    single_battle(opponents0)
+    battle(opponents0)
 
     print("\nTournament 1 (error)")
     opponents1 = [(flame_factory, aggr_strat),
                   (heal_factory, def_strat)]
     print(" [ (Flameling+Aggressive), (Healing+Defensive) ]")
-    single_battle(opponents1)
+    battle(opponents1)
 
     print("\nTournament 2 (multiple)")
     opponents2 = [(water_factory, normal_strat),
                   (heal_factory, def_strat),
                   (transform_factory, aggr_strat)]
     print(" [ (Aquabub+Normal), (Healing+Defensive), (Transform+Aggressive) ]")
-    single_battle(opponents2)
+    battle(opponents2)
