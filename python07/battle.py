@@ -20,8 +20,8 @@ def fight(factory1: ex0.CreatureFactory,
     second = factory2.create_base()
     print(f"{first.describe()}\n vs.\n{second.describe()}")
     print(" fight!")
-    print(f"{first.attack()}")
-    print(f"{second.attack()}")
+    print(first.attack())
+    print(second.attack())
 
 
 if __name__ == "__main__":
