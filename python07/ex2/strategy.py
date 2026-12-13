@@ -1,5 +1,6 @@
 
 from abc import ABC, abstractmethod
+from ex0.creatures import Creature
 from ex1.capabilities import HealCapability, TransformCapability
 
 
@@ -10,46 +11,43 @@ class StrategyError(Exception):
 class BattleStrategy(ABC):
 
     @abstractmethod
-    def is_valid(self) -> bool:
+    def is_valid(self, creature: Creature) -> bool:
         pass
 
     @abstractmethod
-    def act(self) -> None:
+    def act(self, creature: Creature) -> list[str]:
         pass
 
 
-class NormalStrategy:
-    def is_valid(self) -> bool:
+class NormalStrategy(BattleStrategy):
+    def is_valid(self, creature: Creature) -> bool:
         return True
 
-    def act(self) -> None:
-        self.attack()
+    def act(self, creature: Creature) -> list[str]:
+        actions: list[str] = [creature.attack()]
+        return actions
 
 
-class AgressiveStrategy:
-    def is_valid(self) -> bool:
-        if isinstance(self, TransformCapability):
-            return True
-        return False
+class AggressiveStrategy(BattleStrategy):
+    def is_valid(self, creature: Creature) -> bool:
+        return isinstance(creature, TransformCapability)
 
-    def act(self) -> None:
-        if not isinstance(self, TransformCapability):
-            raise StrategyError(f"Invalid Creature {self.name!r} "
+    def act(self, creature: Creature) -> list[str]:
+        if not isinstance(creature, TransformCapability):
+            raise StrategyError(f"Invalid Creature {creature.name!r} "
                                 "for this aggressive strategy")
-        self.transform()
-        self.attack()
-        self.revert()
+        actions: list[str] = [creature.transform(),
+                              creature.attack(), creature.revert()]
+        return actions
 
 
-class DefensiveStrategy:
-    def is_valid(self) -> bool:
-        if isinstance(self, HealCapability):
-            return True
-        return False
+class DefensiveStrategy(BattleStrategy):
+    def is_valid(self, creature: Creature) -> bool:
+        return isinstance(creature, HealCapability)
 
-    def act(self) -> None:
-        if not isinstance(self, HealCapability):
-            raise StrategyError(f"Invalid Creature {self.name!r} "
+    def act(self, creature: Creature) -> list[str]:
+        if not isinstance(creature, HealCapability):
+            raise StrategyError(f"Invalid Creature {creature.name!r} "
                                 "for this defensive strategy")
-        self.attack()
-        self.heal()
+        actions: list[str] = [creature.attack(), creature.heal()]
+        return actions
