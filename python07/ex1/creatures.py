@@ -1,20 +1,6 @@
 
-from abc import ABC, abstractmethod
+from ex0.creatures import Creature
 from .capabilities import HealCapability, TransformCapability
-
-
-class Creature(ABC):
-    def __init__(self, name: str, creature_type: str) -> None:
-        super().__init__()
-        self._name = name
-        self._type = creature_type
-
-    @abstractmethod
-    def attack(self) -> str:
-        pass
-
-    def describe(self) -> str:
-        return f"{self._name} is a {self._type} type Creature"
 
 
 class Sproutling(Creature, HealCapability):
@@ -26,6 +12,7 @@ class Sproutling(Creature, HealCapability):
 
     def heal(self) -> str:
         return f"{self._name} heals itself for a small amount"
+
 
 class Bloomelle(Creature, HealCapability):
     def __init__(self) -> None:
@@ -48,11 +35,13 @@ class Shiftling(Creature, TransformCapability):
         return f"{self._name} performs a boosted strike!"
 
     def transform(self) -> str:
-        if self._transformed:
-            self._transformed = False
-            return f"{self._name} returns to normal."
         self._transformed = True
         return f"{self._name} shifts into a sharper form!"
+
+    def revert(self) -> str:
+        self._transformed = False
+        return f"{self._name} returns to normal."
+
 
 class Morphagon(Creature, TransformCapability):
     def __init__(self) -> None:
@@ -64,8 +53,9 @@ class Morphagon(Creature, TransformCapability):
         return f"{self._name} unleashes a devastating morph strike!"
 
     def transform(self) -> str:
-        if self._transformed:
-            self._transformed = False
-            return f"{self._name} stabilizes its form."
         self._transformed = True
         return f"{self._name} morphs into a draconic battle form!"
+
+    def revert(self) -> str:
+        self._transformed = False
+        return f"{self._name} stabilizes its form."
