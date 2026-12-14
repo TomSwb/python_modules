@@ -42,7 +42,6 @@ def detect_env() -> bool:
 
 
 if __name__ == "__main__":
-
     if detect_env():
         in_env_show()
     else:
