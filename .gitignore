@@ -1,3 +1,6 @@
 __pycache__/
 python00/main.py
 matrix_env/
+pip_env/
+poetry.lock
+matrix_analysis.png
