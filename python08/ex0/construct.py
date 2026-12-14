@@ -5,7 +5,7 @@ import os
 import site
 
 
-def in_env() -> None:
+def in_env_show() -> None:
     print("\nMATRIX STATUS: Welcome to the construct")
 
     print(f"\nCurrent Python: {sys.executable}")
@@ -20,7 +20,7 @@ def in_env() -> None:
     print(site.getsitepackages()[0])
 
 
-def not_in_env() -> None:
+def not_in_env_show() -> None:
     print("\nMATRIX STATUS: You're still plugged in")
 
     print(f"\nCurrent Python: {sys.executable}")
@@ -38,14 +38,13 @@ def not_in_env() -> None:
 
 
 def detect_env() -> bool:
-    if sys.prefix == sys.base_prefix:
-        return False
-    return True
+    return sys.prefix == sys.base_prefix
 
 
 if __name__ == "__main__":
 
-    if not detect_env():
-        not_in_env()
+    if detect_env():
+        in_env_show()
     else:
-        in_env()
+        not_in_env_show()
+        
