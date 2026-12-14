@@ -12,8 +12,8 @@ PACK: dict[str, str] = {
 
 
 def analysis(seed: int, data_points: int) -> None:
-    if data_points == 0:
-        raise ValueError ("Amounts of data points "
+    if data_points <= 0:
+        raise ValueError("Amounts of data points "
                           "must be positive and higher than 0")
     pd = importlib.import_module("pandas")
     plt = importlib.import_module("matplotlib.pyplot")
@@ -84,6 +84,7 @@ if __name__ == "__main__":
     print_env()
     print("\nAnalyzing Matrix data...")
     try:
-        analysis(42, 1000)
+        analysis(42, -5)
     except ValueError as e:
         print(f"ValueError: {e}")
+        sys.exit(1)
