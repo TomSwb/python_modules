@@ -11,19 +11,22 @@ PACK: dict[str, str] = {
 }
 
 
-def analysis(seed: int) -> None:
+def analysis(seed: int, data_points: int) -> None:
+    if data_points == 0:
+        raise ValueError ("Amounts of data points "
+                          "must be positive and higher than 0")
     pd = importlib.import_module("pandas")
     plt = importlib.import_module("matplotlib.pyplot")
     np = importlib.import_module("numpy")
     rng = np.random.default_rng(seed)
-    n = 1000
-    print(f"Processing {n} data point{'s' if n != 1 else ''}...")
-    machines_sizes = rng.integers(low=5, high=51, size=n)
+    print(f"Processing {data_points} "
+          f"data point{'s' if data_points != 1 else ''}...")
+    machines_sizes = rng.integers(low=5, high=51, size=data_points)
     df = pd.DataFrame({"size_ft": machines_sizes})
-    all = df["size_ft"]
-    med = all.median()
-    print(f"Median machines size: {med}")
-    print(f"Machines bigger than average: {(all > med).sum()}")
+    sizes = df["size_ft"]
+    med = sizes.median()
+    print(f"Median machines size: {med:.0f}")
+    print(f"Machines bigger than median: {(sizes > med).sum()}")
     print("\nGenerating visualization...")
     plt.hist(df["size_ft"], bins=9, edgecolor="black", color="blue")
     plt.title("Distribution of machines sizes")
@@ -33,6 +36,15 @@ def analysis(seed: int) -> None:
     plt.close()
     print("\nAnalysis complete!")
     print("Results saved to: matrix_analysis.png")
+
+
+def print_env() -> None:
+    if sys.prefix == sys.base_prefix:
+        print("\nRunning in the global environment")
+    elif "pypoetry" in sys.prefix:
+        print("\nRunning in a Poetry-managed environment")
+    else:
+        print("\nRunning in a virtual environment")
 
 
 def print_install_help() -> None:
@@ -69,11 +81,9 @@ if __name__ == "__main__":
         print("\n== PACKAGES MISSING")
         print_install_help()
         sys.exit(1)
-    if sys.prefix == sys.base_prefix:
-        print("\nRunning in the global environment")
-    elif "pypoetry" in sys.prefix:
-        print("\nRunning in a Poetry-managed environment")
-    else:
-        print("\nRunning in a virtual environment")
+    print_env()
     print("\nAnalyzing Matrix data...")
-    analysis(454)
+    try:
+        analysis(42, 1000)
+    except ValueError as e:
+        print(f"ValueError: {e}")
