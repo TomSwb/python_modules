@@ -11,20 +11,24 @@ PACK: dict[str, str] = {
 }
 
 
-def analysis() -> None:
+def analysis(seed: int) -> None:
     pd = importlib.import_module("pandas")
     plt = importlib.import_module("matplotlib.pyplot")
     np = importlib.import_module("numpy")
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(seed)
     n = 1000
     print(f"Processing {n} data point{'s' if n != 1 else ''}...")
     machines_sizes = rng.integers(low=5, high=51, size=n)
     df = pd.DataFrame({"size_ft": machines_sizes})
+    all = df["size_ft"]
+    med = all.median()
+    print(f"Median machines size: {med}")
+    print(f"Machines bigger than average: {(all > med).sum()}")
+    print("\nGenerating visualization...")
     plt.hist(df["size_ft"], bins=9, edgecolor="black", color="blue")
     plt.title("Distribution of machines sizes")
     plt.xlabel("Size in ft")
     plt.ylabel("Number of machines")
-    print("Generating visualization...")
     plt.savefig("matrix_analysis.png")
     plt.close()
     print("\nAnalysis complete!")
@@ -72,4 +76,4 @@ if __name__ == "__main__":
     else:
         print("\nRunning in a virtual environment")
     print("\nAnalyzing Matrix data...")
-    analysis()
+    analysis(454)
