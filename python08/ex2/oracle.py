@@ -70,9 +70,9 @@ def warn_log_level(env: dict[str, str | None], mode: str) -> None:
               "expose sensitive data.", file=sys.stderr)
 
 
-def get_db(env: dict[str, str | None]) -> str:
-    first = env["DATABASE_URL"].partition("://")
-    second = first.rpartition("@")[1]
+def get_db(url: str) -> str:
+    first = url.partition("://")[2]
+    second = first.rpartition("@")[2]
     third = second.split("/")[0]
     fourth = third.split(":")[0]
     return fourth
@@ -90,11 +90,12 @@ if __name__ == "__main__":
 
     print("\nConfiguration loaded:")
     print(f"Mode: {mode}")
-    if env["DATABASE_URL"] is not None and "local" in env["DATABASE_URL"]:
-        database = get_db(env)
-        print(f"Database: Connected to local instance")
-    else:
-        print(f"Database: Connected to instance: {database}")
+    if env["DATABASE_URL"] is not None:
+        database = get_db(env["DATABASE_URL"])
+        if "local" in env["DATABASE_URL"]:
+            print(f"Database: Connected to local instance: {database}")
+        else:
+            print(f"Database: Connected to instance: {database}")
     if env['API_KEY'] is None:
         print("API Access: Not authenticated")
     else:
@@ -117,6 +118,6 @@ if __name__ == "__main__":
     if file_value and not overridden:
         print("[OK] No overriddes active")
     elif file_value:
-        print(f"[OK] Production overrides available: {", ".join(overridden)}")
+        print(f"[OK] Production overrides available: {', '.join(overridden)}")
 
     print("\nThe Oracle sees all configurations.")
