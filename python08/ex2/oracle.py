@@ -13,6 +13,14 @@ DEFAULTS: dict[str, str] = {"DATABASE_URL":
                             "ZION_ENDPOINT": "https://zion.example.com/api"}
 
 
+def get_db(url: str) -> str:
+    first = url.partition("://")[2]
+    second = first.rpartition("@")[2]
+    third = second.split("/")[0]
+    fourth = third.split(":")[0]
+    return fourth
+
+
 def load_env() -> dict[str, str | None]:
     try:
         from dotenv import load_dotenv, dotenv_values
@@ -53,8 +61,13 @@ def handle_missing(env: dict[str, str | None], missing: list[str],
             for key in missing:
                 if key in DEFAULTS:
                     env[key] = DEFAULTS[key]
-                    print(f"[WARNING] key is not set: {key} using default "
-                          f"value: {DEFAULTS[key]!r}", file=sys.stderr)
+                    if key == "DATABASE_URL":
+                        database = get_db(DEFAULTS["DATABASE_URL"])
+                        print(f"[WARNING] key is not set: {key} using default "
+                          f"value: {database!r}", file=sys.stderr)
+                    else:
+                        print(f"[WARNING] key is not set: {key} using default "
+                              f"value: {DEFAULTS[key]!r}", file=sys.stderr)
                 else:
                     print("[WARNING] No default value for "
                           f"{key}", file=sys.stderr)
@@ -70,17 +83,9 @@ def warn_log_level(env: dict[str, str | None], mode: str) -> None:
               "expose sensitive data.", file=sys.stderr)
 
 
-def get_db(url: str) -> str:
-    first = url.partition("://")[2]
-    second = first.rpartition("@")[2]
-    third = second.split("/")[0]
-    fourth = third.split(":")[0]
-    return fourth
-
-
 if __name__ == "__main__":
 
-    print("ORACLE STATUS: Reading the Matrix...")
+    print("\nORACLE STATUS: Reading the Matrix...")
 
     file_value = load_env()
     env: dict[str, str | None] = {key: os.getenv(key) for key in KEYS}
@@ -92,10 +97,13 @@ if __name__ == "__main__":
     print(f"Mode: {mode}")
     if env["DATABASE_URL"] is not None:
         database = get_db(env["DATABASE_URL"])
-        if "local" in env["DATABASE_URL"]:
-            print(f"Database: Connected to local instance: {database}")
+        if database:
+            if "local" in database:
+                print(f"Database: Connected to local instance: {database}")
+            else:
+                print(f"Database: Connected to instance: {database}")
         else:
-            print(f"Database: Connected to instance: {database}")
+            print(f"Database: Connected to an instance")
     if env['API_KEY'] is None:
         print("API Access: Not authenticated")
     else:
@@ -116,8 +124,8 @@ if __name__ == "__main__":
         print("[NOT OK] .env file NOT properly configured")
     overridden = [k for k, v in file_value.items() if v != os.environ.get(k)]
     if file_value and not overridden:
-        print("[OK] No overriddes active")
+        print("[OK] No overrides active")
     elif file_value:
-        print(f"[OK] Production overrides available: {', '.join(overridden)}")
+        print(f"[OK] Overrides available: {', '.join(overridden)}")
 
     print("\nThe Oracle sees all configurations.")
