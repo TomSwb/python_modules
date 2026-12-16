@@ -38,7 +38,7 @@ def not_in_env_show() -> None:
 
 
 def detect_env() -> bool:
-    return sys.prefix == sys.base_prefix
+    return sys.prefix != sys.base_prefix
 
 
 if __name__ == "__main__":
