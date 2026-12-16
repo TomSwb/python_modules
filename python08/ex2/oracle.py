@@ -70,6 +70,14 @@ def warn_log_level(env: dict[str, str | None], mode: str) -> None:
               "expose sensitive data.", file=sys.stderr)
 
 
+def get_db(env: dict[str, str | None]) -> str:
+    first = env["DATABASE_URL"].partition("://")
+    second = first.rpartition("@")[1]
+    third = second.split("/")[0]
+    fourth = third.split(":")[0]
+    return fourth
+
+
 if __name__ == "__main__":
 
     print("ORACLE STATUS: Reading the Matrix...")
@@ -82,10 +90,11 @@ if __name__ == "__main__":
 
     print("\nConfiguration loaded:")
     print(f"Mode: {mode}")
-    if "local" in env["DATABASE_URL"]:
-        print(f"Database: Connected to local instance: {env['DATABASE_URL']}")
+    if env["DATABASE_URL"] is not None and "local" in env["DATABASE_URL"]:
+        database = get_db(env)
+        print(f"Database: Connected to local instance")
     else:
-        print(f"Database: Connected to instance: {env['DATABASE_URL']}")
+        print(f"Database: Connected to instance: {database}")
     if env['API_KEY'] is None:
         print("API Access: Not authenticated")
     else:
@@ -98,7 +107,7 @@ if __name__ == "__main__":
 
     warn_log_level(env, mode)
 
-    print("Environment security check:")
+    print("\nEnvironment security check:")
     print("[OK] No hardcoded secrets detected - Code designed properly")
     if file_value:
         print("[OK] .env file properly configured")
@@ -107,7 +116,7 @@ if __name__ == "__main__":
     overridden = [k for k, v in file_value.items() if v != os.environ.get(k)]
     if file_value and not overridden:
         print("[OK] No overriddes active")
-    elif file_value and mode == "production":
-        print(f"[OK] Production overrides available: {overridden}")
+    elif file_value:
+        print(f"[OK] Production overrides available: {", ".join(overridden)}")
 
     print("\nThe Oracle sees all configurations.")
