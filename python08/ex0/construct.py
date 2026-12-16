@@ -46,4 +46,3 @@ if __name__ == "__main__":
         in_env_show()
     else:
         not_in_env_show()
-        
