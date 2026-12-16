@@ -62,12 +62,11 @@ def handle_missing(env: dict[str, str | None], missing: list[str],
                 if key in DEFAULTS:
                     env[key] = DEFAULTS[key]
                     if key == "DATABASE_URL":
-                        database = get_db(DEFAULTS["DATABASE_URL"])
-                        print(f"[WARNING] key is not set: {key} using default "
-                          f"value: {database!r}", file=sys.stderr)
+                        value = get_db(DEFAULTS["DATABASE_URL"])
                     else:
-                        print(f"[WARNING] key is not set: {key} using default "
-                              f"value: {DEFAULTS[key]!r}", file=sys.stderr)
+                        value = DEFAULTS[key]
+                    print(f"[WARNING] key is not set: {key} using default "
+                          f"value: {value!r}", file=sys.stderr)
                 else:
                     print("[WARNING] No default value for "
                           f"{key}", file=sys.stderr)
@@ -103,7 +102,7 @@ if __name__ == "__main__":
             else:
                 print(f"Database: Connected to instance: {database}")
         else:
-            print(f"Database: Connected to an instance")
+            print("Database: Connected to an instance")
     if env['API_KEY'] is None:
         print("API Access: Not authenticated")
     else:
