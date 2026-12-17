@@ -14,14 +14,14 @@ class SpaceStation(BaseModel):
     oxygen_level: float = Field(ge=0.0, le=100.0)
     last_maintenance: datetime
     is_operational: bool = Field(default=True)
-    note: Optional[str] = Field(max_length=200)
+    notes: Optional[str] = Field(default=None, max_length=200)
 
 
 def main() -> None:
     print("Space Station Data Validation")
     print("========================================")
     try:
-        station1 = SpaceStation(**{
+        station1 = SpaceStation.model_validate({
             "station_id": "ISS001",
             "name": "International Space Station",
             "crew_size": "6",
@@ -29,9 +29,9 @@ def main() -> None:
             "oxygen_level": 92.3,
             "last_maintenance": "2026-12-17T14:36:00",
             "is_operational": True,
-            "note": "Everything good onboard, space is cold!"
+            "notes": "Everything good onboard, space is cold!"
         })
-        print("Valid station created")
+        print("Valid station created:")
         print(f"ID: {station1.station_id}")
         print(f"Name: {station1.name}")
         print(f"Crew: {station1.crew_size} people")
@@ -41,14 +41,14 @@ def main() -> None:
             print("Status: Operational")
         else:
             print("Status: Kaput")
-        print(f"{station1.note}")
+        print(f"{station1.notes}")
     except ValidationError as e:
         print(e.errors()[0]["msg"])
 
     print("\n========================================")
     print("Expected validation error:")
     try:
-        station2 = SpaceStation(**{
+        station2 = SpaceStation.model_validate({
             "station_id": "ISS006",
             "name": "International Dump Station",
             "crew_size": 25,
