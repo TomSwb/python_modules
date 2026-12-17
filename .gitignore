@@ -4,3 +4,4 @@ matrix_env/
 pip_env/
 poetry.lock
 matrix_analysis.png
+data_generator/

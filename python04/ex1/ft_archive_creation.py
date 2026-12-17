@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
 
-# *************************************************************************** #
-#                                                                             #
-#                                                         :::      ::::::::   #
-#    ft_archive_creation.py                             :+:      :+:    :+:   #
-#                                                     +:+ +:+         +:+     #
-#    By: tschwab <tschwab@student.42lausanne.ch>    +#+  +:+       +#+        #
-#                                                 +#+#+#+#+#+   +#+           #
-#    Created: 2026/11/19 18:45:48 by tschwab           #+#    #+#             #
-#    Updated: 2026/12/06 12:57:45 by tschwab          ###   ########.ch       #
-#                                                                             #
-# *************************************************************************** #
-
 import sys
 import typing
 
@@ -85,7 +73,7 @@ if __name__ == "__main__":
                     else:
                         print(f"Saving data to {new!r}")
                         save_file(new_data, new)
-                except EOFError:
-                    print("\nNot saving data.")
+                except (EOFError, KeyboardInterrupt) as e:
+                    print(f"\n{e.__class__.__name__}: Not saving data.")
         except OSError as e:
             print(f"Error opening file {file!r}: {e}")

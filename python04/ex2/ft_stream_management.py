@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
 
-# *************************************************************************** #
-#                                                                             #
-#                                                         :::      ::::::::   #
-#    ft_stream_management.py                            :+:      :+:    :+:   #
-#                                                     +:+ +:+         +:+     #
-#    By: tschwab <tschwab@student.42lausanne.ch>    +#+  +:+       +#+        #
-#                                                 +#+#+#+#+#+   +#+           #
-#    Created: 2026/11/19 18:46:17 by tschwab           #+#    #+#             #
-#    Updated: 2026/12/06 14:21:47 by tschwab          ###   ########.ch       #
-#                                                                             #
-# *************************************************************************** #
-
 import sys
 import typing
 
@@ -84,16 +72,19 @@ if __name__ == "__main__":
                 write_file(new_data)
                 sys.stdout.write("Enter new file name (or empty): ")
                 sys.stdout.flush()
-                new = sys.stdin.readline()
-                if not new:
-                    print("\nNot saving data.")
-                else:
-                    new = new.strip()
+                try:
+                    new = sys.stdin.readline()
                     if not new:
-                        print("Not saving data.")
+                        print("\nNot saving data.")
                     else:
-                        print(f"Saving data to {new!r}")
-                        save_to_file(new_data, new)
+                        new = new.strip()
+                        if not new:
+                            print("Not saving data.")
+                        else:
+                            print(f"Saving data to {new!r}")
+                            save_to_file(new_data, new)
+                except KeyboardInterrupt as e:
+                    print(f"\n{e.__class__.__name__}: Not saving data.")
         except OSError as e:
             sys.stdout.flush()
             sys.stderr.write(f"[STDERR] Error opening file {file!r}: {e}\n")
