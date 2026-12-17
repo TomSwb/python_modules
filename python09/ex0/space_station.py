@@ -5,7 +5,6 @@ from datetime import datetime
 
 
 class SpaceStation(BaseModel):
-
     station_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=1, max_length=50)
     crew_size: int = Field(ge=1, le=20)
@@ -41,7 +40,7 @@ def main() -> None:
         else:
             print("Status: Kaput")
         if station1.notes:
-            print(f"Message: {station1.notes}")
+            print(f"Message: {station1.notes!r}")
     except ValidationError as e:
         print(e.errors()[0]["msg"])
 
