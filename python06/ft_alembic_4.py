@@ -10,6 +10,13 @@ if __name__ == "__main__":
     try:
         print("This will raise an exception!")
         print("Testing the hidden create_earth: ")
-        print(alchemy.create_earth())
+        print(alchemy.create_earth())  # type: ignore [attr-defined]
     except AttributeError as e:
         print(f"{e.__class__.__name__}: {e}\n")
+
+# ====================================================
+# This "ignore" is only used to remove the mypy error.
+# In normal cases this SHOULD trigger:
+# "ft_alembic_4.py:8: error: Module has no attribute
+# "create_earth"; maybe "create_air"?  [attr-defined]"
+# ====================================================
