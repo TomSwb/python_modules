@@ -2,7 +2,6 @@
 
 from pydantic import BaseModel, Field, ValidationError
 from datetime import datetime
-from typing import Optional
 
 
 class SpaceStation(BaseModel):
@@ -14,7 +13,7 @@ class SpaceStation(BaseModel):
     oxygen_level: float = Field(ge=0.0, le=100.0)
     last_maintenance: datetime
     is_operational: bool = Field(default=True)
-    notes: Optional[str] = Field(default=None, max_length=200)
+    notes: str | None = Field(default=None, max_length=200)
 
 
 def main() -> None:
@@ -41,7 +40,8 @@ def main() -> None:
             print("Status: Operational")
         else:
             print("Status: Kaput")
-        print(f"{station1.notes}")
+        if station1.notes:
+            print(f"Message: {station1.notes}")
     except ValidationError as e:
         print(e.errors()[0]["msg"])
 
