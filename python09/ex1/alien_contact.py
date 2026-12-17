@@ -40,7 +40,7 @@ class AlienContact(BaseModel):
 
 
 def bon_example() -> None:
-    print("========================================")
+    print("======================================")
     try:
         contact1 = AlienContact.model_validate({
             "contact_id": "AC_2024_001",
@@ -55,7 +55,7 @@ def bon_example() -> None:
         })
         print("Valid contact report:")
         print(f"ID: {contact1.contact_id}")
-        print(f"Type: {contact1.contact_type}")
+        print(f"Type: {contact1.contact_type.value}")
         print(f"Location: {contact1.location}")
         print(f"Signal: {contact1.signal_strength}/10")
         print(f"Duration: {contact1.duration_minutes} minutes")
@@ -64,13 +64,17 @@ def bon_example() -> None:
             print(f"Message: {contact1.message_received!r}")
     except ValidationError as e:
         err = e.errors()[0]
-        print(err["ctx"]["error"])
+        if err["type"] == "value_error":
+            print(err["ctx"]["error"])
+        else:
+            print(err["msg"])
 
 
 def mauvais_example() -> None:
-    print("\n========================================")
+    print("\n======================================")
+    print("Expected validation error:")
     try:
-        contact1 = AlienContact.model_validate({
+        contact2 = AlienContact.model_validate({
             "contact_id": "AC_2024_001",
             "timestamp": "2026-12-17T14:36:00",
             "location": "Area 51, Nevada",
@@ -81,18 +85,13 @@ def mauvais_example() -> None:
             "message_received": "Greetings from Zeta Reticuli",
             "is_verified": True
         })
-        print("Valid contact report:")
-        print(f"ID: {contact1.contact_id}")
-        print(f"Type: {contact1.contact_type}")
-        print(f"Location: {contact1.location}")
-        print(f"Signal: {contact1.signal_strength}/10")
-        print(f"Duration: {contact1.duration_minutes} minutes")
-        print(f"Witnesses: {contact1.witness_count}")
-        if contact1.message_received:
-            print(f"Message: {contact1.message_received!r}")
+        print(contact2)
     except ValidationError as e:
         err = e.errors()[0]
-        print(err["ctx"]["error"])
+        if err["type"] == "value_error":
+            print(err["ctx"]["error"])
+        else:
+            print(err["msg"])
 
 
 if __name__ == "__main__":
