@@ -140,9 +140,16 @@ class DataStream:
 
 
 class CsvExportPlugin:
+    @staticmethod
+    def clean_v(v: str) -> str:
+        if any(c in v for c in ',"\n'):
+            clean = v.replace('"', '""')
+            return f'"{clean}"'
+        return v
+
     def process_output(self, data: list[tuple[int, str]]) -> None:
         print("CSV Output:")
-        res = ",".join(v for _, v in data)
+        res = ",".join(self.clean_v(v) for _, v in data)
         print(res)
 
 
