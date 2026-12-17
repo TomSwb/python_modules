@@ -147,9 +147,14 @@ class CsvExportPlugin:
 
 
 class JsonExportPlugin:
+    @staticmethod
+    def clean_v(self, v: str) -> str:
+        clean = v.replace("\\", "\\\\").replace('"', '\\"')
+        return clean
+
     def process_output(self, data: list[tuple[int, str]]) -> None:
         print("JSON Output:")
-        res = ", ".join(f'"item_{k}": "{v}"' for k, v in data)
+        res = ", ".join(f'"item_{k}": "{self.clean_v(v)}"' for k, v in data)
         print("{" + res + "}")
 
 
@@ -159,8 +164,8 @@ if __name__ == "__main__":
     proc_num = NumericProcessor()
     proc_text = TextProcessor()
     proc_log = LogProcessor()
-    csv = CsvExportPlugin()
-    json = JsonExportPlugin()
+    csv_plugin = CsvExportPlugin()
+    json_plugin = JsonExportPlugin()
 
     print("Initialize Data Stream...")
     stream = DataStream()
@@ -182,7 +187,7 @@ if __name__ == "__main__":
     extract = 3
     print(f"\nSend {extract} processed data from each "
           f"processor to a CSV plugin:")
-    stream.output_pipeline(extract, csv)
+    stream.output_pipeline(extract, csv_plugin)
     stream.print_processors_stats()
 
     data2 = [21, ['I love AI', 'LLMs are wonderful', 'Stay healthy'],
@@ -197,5 +202,5 @@ if __name__ == "__main__":
     extract = 5
     print(f"\nSend {extract} processed data from each "
           f"processor to a JSON plugin:")
-    stream.output_pipeline(extract, json)
+    stream.output_pipeline(extract, json_plugin)
     stream.print_processors_stats()
