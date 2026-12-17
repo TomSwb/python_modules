@@ -148,7 +148,7 @@ class CsvExportPlugin:
 
 class JsonExportPlugin:
     @staticmethod
-    def clean_v(self, v: str) -> str:
+    def clean_v(v: str) -> str:
         clean = v.replace("\\", "\\\\").replace('"', '\\"')
         return clean
 
