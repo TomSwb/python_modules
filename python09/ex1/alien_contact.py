@@ -39,7 +39,7 @@ class AlienContact(BaseModel):
         return self
 
 
-def bon_example() -> None:
+def good_example() -> None:
     print("======================================")
     try:
         contact1 = AlienContact.model_validate({
@@ -70,7 +70,7 @@ def bon_example() -> None:
             print(err["msg"])
 
 
-def mauvais_example() -> None:
+def bad_example() -> None:
     print("\n======================================")
     print("Expected validation error:")
     try:
@@ -96,5 +96,5 @@ def mauvais_example() -> None:
 
 if __name__ == "__main__":
     print("Alien Contact Log Validation")
-    bon_example()
-    mauvais_example()
+    good_example()
+    bad_example()
