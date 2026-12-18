@@ -53,8 +53,9 @@ class SpaceMission(BaseModel):
 
 
 def good_example() -> None:
-    print("======================================")
-    crew_member1 = CrewMember.model_validate({
+    print("=========================================")
+    try:
+        crew_member1 = CrewMember.model_validate({
         "member_id": "ID001",
         "name": "Sarah Connor",
         "rank": "commander",
@@ -62,26 +63,25 @@ def good_example() -> None:
         "specialization": "Mission Command",
         "years_experience": 30,
         "is_active": True,
-    })
-    crew_member2 = CrewMember.model_validate({
-        "member_id": "ID002",
-        "name": "John Smith",
-        "rank": "lieutenant",
-        "age": 35,
-        "specialization": "Navigation",
-        "years_experience": 15,
-        "is_active": True,
-    })
-    crew_member3 = CrewMember.model_validate({
-        "member_id": "ID003",
-        "name": "Alice Johnson",
-        "rank": "officer",
-        "age": 20,
-        "specialization": "Engineering",
-        "years_experience": 2,
-        "is_active": True,
-    })
-    try:
+        })
+        crew_member2 = CrewMember.model_validate({
+            "member_id": "ID002",
+            "name": "John Smith",
+            "rank": "lieutenant",
+            "age": 35,
+            "specialization": "Navigation",
+            "years_experience": 15,
+            "is_active": True,
+        })
+        crew_member3 = CrewMember.model_validate({
+            "member_id": "ID003",
+            "name": "Alice Johnson",
+            "rank": "officer",
+            "age": 20,
+            "specialization": "Engineering",
+            "years_experience": 2,
+            "is_active": True,
+        })
         mission1 = SpaceMission.model_validate({
             "mission_id": "M2026_MARS",
             "mission_name": "Mars Colony Establishment",
@@ -97,8 +97,9 @@ def good_example() -> None:
         print(f"ID: {mission1.mission_id}")
         print(f"Destination: {mission1.destination}")
         print(f"Duration: {mission1.duration_days} days")
-        print(f"Budget: {mission1.budget_millions}M")
+        print(f"Budget: ${mission1.budget_millions}M")
         print(f"Crew size: {len(mission1.crew)}")
+        print("Crew members:")
         for c in mission1.crew:
             print(f"- {c.name} ({c.rank.value}) - {c.specialization}")
     except ValidationError as e:
@@ -110,9 +111,10 @@ def good_example() -> None:
 
 
 def bad_example() -> None:
-    print("\n======================================")
+    print("\n=========================================")
     print("Expected validation error:")
-    crew_member1 = CrewMember.model_validate({
+    try:
+        crew_member1 = CrewMember.model_validate({
         "member_id": "ID001",
         "name": "Sarah Connor",
         "rank": "officer",
@@ -120,17 +122,16 @@ def bad_example() -> None:
         "specialization": "Mission Command",
         "years_experience": 30,
         "is_active": True,
-    })
-    crew_member2 = CrewMember.model_validate({
-        "member_id": "ID002",
-        "name": "John Smith",
-        "rank": "lieutenant",
-        "age": 35,
-        "specialization": "Navigation",
-        "years_experience": 15,
-        "is_active": True,
-    })
-    try:
+        })
+        crew_member2 = CrewMember.model_validate({
+            "member_id": "ID002",
+            "name": "John Smith",
+            "rank": "lieutenant",
+            "age": 35,
+            "specialization": "Navigation",
+            "years_experience": 15,
+            "is_active": True,
+        })
         mission2 = SpaceMission.model_validate({
             "mission_id": "M2026_MARS",
             "mission_name": "Mars Colony Establishment",
