@@ -55,40 +55,40 @@ class SpaceMission(BaseModel):
 def good_example() -> None:
     print("=========================================")
     try:
-        crew_member1 = CrewMember.model_validate({
-        "member_id": "ID001",
-        "name": "Sarah Connor",
-        "rank": "commander",
-        "age": 55,
-        "specialization": "Mission Command",
-        "years_experience": 30,
-        "is_active": True,
-        })
-        crew_member2 = CrewMember.model_validate({
-            "member_id": "ID002",
-            "name": "John Smith",
-            "rank": "lieutenant",
-            "age": 35,
-            "specialization": "Navigation",
-            "years_experience": 15,
-            "is_active": True,
-        })
-        crew_member3 = CrewMember.model_validate({
-            "member_id": "ID003",
-            "name": "Alice Johnson",
-            "rank": "officer",
-            "age": 20,
-            "specialization": "Engineering",
-            "years_experience": 2,
-            "is_active": True,
-        })
         mission1 = SpaceMission.model_validate({
             "mission_id": "M2026_MARS",
             "mission_name": "Mars Colony Establishment",
             "destination": "Mars",
             "launch_date": "2026-12-17T14:36:00",
             "duration_days": 900,
-            "crew": [crew_member1, crew_member2, crew_member3],
+            "crew": [
+                {
+                    "member_id": "ID001",
+                    "name": "Sarah Connor",
+                    "rank": "commander",
+                    "age": 55,
+                    "specialization": "Mission Command",
+                    "years_experience": 30,
+                    "is_active": True,
+                },
+                {
+                    "member_id": "ID002",
+                    "name": "John Smith",
+                    "rank": "lieutenant",
+                    "age": 35,
+                    "specialization": "Navigation",
+                    "years_experience": 15,
+                    "is_active": True,
+                },
+                {
+                    "member_id": "ID003",
+                    "name": "Alice Johnson",
+                    "rank": "officer",
+                    "age": 20,
+                    "specialization": "Engineering",
+                    "years_experience": 2,
+                    "is_active": True,
+                }],
             "mission_status": "planned",
             "budget_millions": 2500.0,
         })
@@ -114,31 +114,31 @@ def bad_example() -> None:
     print("\n=========================================")
     print("Expected validation error:")
     try:
-        crew_member1 = CrewMember.model_validate({
-        "member_id": "ID001",
-        "name": "Sarah Connor",
-        "rank": "officer",
-        "age": 55,
-        "specialization": "Mission Command",
-        "years_experience": 30,
-        "is_active": True,
-        })
-        crew_member2 = CrewMember.model_validate({
-            "member_id": "ID002",
-            "name": "John Smith",
-            "rank": "lieutenant",
-            "age": 35,
-            "specialization": "Navigation",
-            "years_experience": 15,
-            "is_active": True,
-        })
         mission2 = SpaceMission.model_validate({
             "mission_id": "M2026_MARS",
             "mission_name": "Mars Colony Establishment",
             "destination": "Mars",
             "launch_date": "2026-12-17T14:36:00",
             "duration_days": 900,
-            "crew": [crew_member1, crew_member2],
+            "crew": [
+                {
+                    "member_id": "ID001",
+                    "name": "Sarah Connor",
+                    "rank": "officer",
+                    "age": 55,
+                    "specialization": "Mission Command",
+                    "years_experience": 30,
+                    "is_active": True,
+                },
+                {
+                    "member_id": "ID002",
+                    "name": "John Smith",
+                    "rank": "lieutenant",
+                    "age": 35,
+                    "specialization": "Navigation",
+                    "years_experience": 15,
+                    "is_active": True,
+                }],
             "mission_status": "planned",
             "budget_millions": 2500.0,
         })
